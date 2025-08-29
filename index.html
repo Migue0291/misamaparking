@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parking MiSaMa</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Logo -->
+  <div class="logo-container">
+    <img src="imagen/logo parking misama.jpg" alt="Logo Parking MiSaMa" />
+  </div>
+
+  <!-- Título -->
+  <h1>Parking MiSaMa</h1>
+
+  <!-- Formulario -->
+  <form class="formulario" autocomplete="off" onsubmit="return false;">
+    <label for="placa">Placa del vehículo</label>
+    <input type="text" id="placa" placeholder="Ej: ABC123" />
+
+    <label for="tipo">Tipo de vehículo</label>
+    <select id="tipo">
+      <option value="carro">🚗 Carro</option>
+      <option value="moto">🛵 Moto</option>
+    </select>
+
+    <button type="button" onclick="registrarEntrada()">Registrar Entrada</button>
+    <button type="button" onclick="registrarSalida()">Registrar Salida</button>
+    <button type="button" onclick="exportarExcel()">Exportar registros a Excel (.xlsx)</button>
+    <button type="button" id="resetBtn" onclick="reiniciarRegistros()">Reiniciar Todo</button>
+  </form>
+
+  <!-- Resumen -->
+  <div id="resumenVehiculos">
+    🚗 Carros dentro: <span id="countCarros">0</span> |
+    🛵 Motos dentro: <span id="countMotos">0</span> |
+    ✅ Total dentro: <span id="countTotal">0</span> |
+    📤 Salieron: <span id="countSalidos">0</span>
+  </div>
+
+  <!-- Lista -->
+  <div id="listaDentro">
+    📋 <strong>Vehículos actualmente dentro:</strong>
+    <ul id="listaPlacas"></ul>
+  </div>
+
+  <!-- Tabla -->
+  <table id="tablaEntradas">
+    <thead>
+      <tr>
+        <th>Placa</th>
+        <th>Tipo</th>
+        <th>Hora de Entrada</th>
+        <th>Hora de Salida</th>
+        <th>Tiempo Total</th>
+        <th>Valor a Pagar</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- Total -->
+  <div id="totalBox">💰 Total Recaudado: $0</div>
+
+  <!-- Modal -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal-content">
+      <span class="close-btn" onclick="cerrarModal()">&times;</span>
+      <h2>💰 Valor a pagar</h2>
+      <p id="modalPlaca"></p>
+      <p id="modalTipo"></p>
+      <p id="modalTiempo"></p>
+      <p id="modalValor" class="valor-grande"></p>
+    </div>
+  </div>
+</body>
+</html>
